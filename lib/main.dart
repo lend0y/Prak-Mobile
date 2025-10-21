@@ -1,13 +1,47 @@
 import 'package:flutter/material.dart';
-
-import 'codelab/codelab_main.dart' as codelab;
-import 'tugas/favorite_stateless.dart' as favStateless;
-import 'tugas/favorite_stateful.dart' as favStateful;
+import 'modules/home/home_view.dart';
 
 void main() {
-  // runApp(const codelab.MyAppCodelab());
+  runApp(const MyApp());
+}
 
-  runApp(const favStateless.MyAppStateless());
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
 
-  // runApp(const favStateful.MyAppStateful());
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  ThemeMode _themeMode = ThemeMode.system;
+
+  void _toggleTheme() {
+    setState(() {
+      _themeMode = _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Katalog Produk Dinamis',
+      debugShowCheckedModeBanner: false,
+      themeMode: _themeMode,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.blueGrey,
+          brightness: Brightness.light,
+        ),
+        useMaterial3: true,
+      ),
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.blueGrey,
+          brightness: Brightness.dark,
+        ),
+        useMaterial3: true,
+      ),
+      home: HomeView(onToggleTheme: _toggleTheme),
+    );
+  }
 }
